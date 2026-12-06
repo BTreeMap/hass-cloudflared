@@ -240,17 +240,33 @@ for all available parameters and their explanation.
 
 Valid parameters to add are:
 
-- --​​edge-bind-address
+- --compression-quality
+- --disable-path-normalization
+- --edge-bind-address
 - --edge-ip-version
 - --grace-period
-- --logfile
+- --ha-connections
 - --loglevel
-- --pidfile
+- --metrics-update-freq
+- --no-prechecks
 - --protocol
 - --region
 - --retries
 - --tag
-- --ha-connections
+
+**Note**: _`--disable-path-normalization` and `--no-prechecks` are boolean
+flags: pass them bare or with `=true` / `=false`. All other parameters take
+a value with `=`, for example `--loglevel=debug`._
+
+**Note**: _Some flags from the Cloudflare documentation are run-only
+(`--dns-resolver-addrs`, `--token-file`) and cannot be used here: run
+parameters are passed to `cloudflared tunnel` before the `run` subcommand,
+and cloudflared rejects those flags in that position._
+
+**Note**: _File-output flags (`--logfile`, `--log-directory`, `--pidfile`,
+`--trace-output`) are intentionally not listed: the add-on runs in an
+ephemeral container, nothing inside it reads those files, and the tunnel
+log is already shown in the Home Assistant add-on log._
 
 **Note**: _These parameters are added to the by default present parameters
 "no-autoupdate", "metrics" and "loglevel". Additionally, for a locally managed
